@@ -5,7 +5,8 @@ import { demoStudent, departments, students } from './data.js';
 
 const app = express();
 const port = Number(process.env.PORT) || 4000;
-const allStudents = [...students, demoStudent];
+const initialStudents = structuredClone([...students, demoStudent]);
+let allStudents = structuredClone(initialStudents);
 const pulseOptions = new Set(['Smooth', 'Busy', 'Heavy', 'Running on empty']);
 
 app.use(cors());
@@ -78,6 +79,11 @@ async function draftWithOpenAI(student) {
 }
 
 app.get('/api/health', (_request, response) => {
+  response.json({ status: 'ok' });
+});
+
+app.post('/api/demo/reset', (_request, response) => {
+  allStudents = structuredClone(initialStudents);
   response.json({ status: 'ok' });
 });
 

@@ -79,9 +79,19 @@ function App() {
     }
   }, []);
 
-  useEffect(() => {
-    loadStudents();
+  const initializeDemo = useCallback(async () => {
+    try {
+      await request('/api/demo/reset', { method: 'POST' });
+      await loadStudents();
+    } catch (requestError) {
+      setError(requestError.message);
+      setLoading(false);
+    }
   }, [loadStudents]);
+
+  useEffect(() => {
+    initializeDemo();
+  }, [initializeDemo]);
 
   useEffect(() => {
     if (!toast) return undefined;

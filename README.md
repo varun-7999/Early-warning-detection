@@ -1,6 +1,6 @@
 # Early Warning System
 
-A demo-ready advisor dashboard with a React/Vite client and an Express API. Student data lives in server memory and resets when the API restarts; no database setup is needed.
+A demo-ready advisor dashboard with a React/Vite client and an Express API. Student data lives in server memory and resets to the original demo state whenever the dashboard is loaded or the API restarts; no database setup is needed. The demo state is shared across visitors, so reloading the dashboard resets changes for everyone.
 
 ## Requirements
 
