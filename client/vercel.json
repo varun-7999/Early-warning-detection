@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://early-warning-detection.onrender.com/api/:path*"
+    }
+  ]
+}
